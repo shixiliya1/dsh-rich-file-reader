@@ -43,6 +43,9 @@ export async function extractImportedDocument(
     ? await readPdfText(data, signal)
     : (await readOfficeText(fileName, data)).text
   const totalCharacters = text.length
+  if (totalCharacters === 0) {
+    throw new Error('no readable text was recognised in this document')
+  }
 
   return {
     fileName,

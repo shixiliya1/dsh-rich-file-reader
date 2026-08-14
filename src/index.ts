@@ -5,7 +5,7 @@ import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { defineTool, type ToolRunContext } from '@deepseek-ai/dsh-tools'
 import type {} from '@deepseek-ai/dsh-host-webserver'
 import { extensionOf, officeKindForPath, readOfficeText, type OfficeKind } from './office.js'
-import { readPdfText } from './pdf.js'
+import { ocrPdf, readPdfText } from './pdf.js'
 import { makeDocumentImportRoute } from './routes.js'
 
 export const name = 'rich-file-reader'
@@ -134,6 +134,69 @@ export function apply(ctx: Context): void {
       return {
         card: 'generic',
         title: `Read rich file ${args.file_path}`,
+        kind: 'read',
+        locations: [{ path: args.file_path }],
+      }
+    },
+  }))
+
+  ctx.tools.register(defineTool({
+    name: 'ocr_pdf',
+    description: 'Recognise text from every page of one local PDF with local Tesseract OCR. Use for scanned or image-only PDFs, or when a PDF text layer is incomplete. No document bytes are uploaded by this tool.',
+    parameters: {
+      file_path: {
+        type: 'string',
+        required: true,
+        description: 'Path to one local PDF file.',
+      },
+      language: {
+        type: 'string',
+        description: 'Tesseract language key, such as eng (default), chi_sim, or eng+chi_sim.',
+      },
+      offset: {
+        type: 'integer',
+        description: '1-based character offset for recognised document text.',
+      },
+      limit: {
+        type: 'integer',
+        description: `Maximum recognised characters to return, up to ${MAX_OUTPUT_CHARS}.`,
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          path: { type: 'string', required: true },
+          kind: { type: 'string', required: true, enum: ['pdf'] },
+          text: { type: 'string', required: true },
+          offset: { type: 'integer', required: true },
+          totalCharacters: { type: 'integer', required: true },
+          truncated: { type: 'boolean', required: true },
+        },
+      },
+      render: (_args, value) => [{ type: 'text', text: formatDocumentOutput(value) }],
+    },
+    isConcurrencySafe: () => true,
+    async execute(args, exec) {
+      const filePath = args.file_path.trim()
+      if (!filePath) throw new Error('file_path must be a non-empty string')
+      if (extensionOf(filePath) !== '.pdf') throw new Error('ocr_pdf accepts PDF files only')
+
+      const offset = parseOffset(args.offset)
+      const limit = parseLimit(args.limit)
+      const { target, info } = await resolveRegularFile(ctx, exec, filePath)
+      const data = await ctx.fs.readBytes(target, exec.signal, MAX_INPUT_BYTES)
+      const text = await ocrPdf(data, args.language ?? 'eng', exec.signal)
+      const page = pageText(text, offset, limit)
+
+      ctx.emit('fs/observed', target, { kind: 'present', version: info.version }, exec)
+      return { path: target.displayPath, kind: 'pdf' as const, ...page }
+    },
+    presentCall(args) {
+      return {
+        card: 'generic',
+        title: `OCR PDF ${args.file_path}`,
         kind: 'read',
         locations: [{ path: args.file_path }],
       }
@@ -290,13 +353,13 @@ function formatDocumentOutput(value: RichFileValue): string {
       : value.kind === 'presentation'
         ? 'PowerPoint presentation'
         : 'PDF document'
-  const footer = value.totalCharacters === 0
-    ? '(No readable text found.)'
-    : value.truncated
+  const footer = value.truncated
       ? `(Output capped. Showing characters ${value.offset}-${value.offset + value.text.length - 1} of ${value.totalCharacters}. Use offset=${value.offset + value.text.length} to continue.)`
-      : `(End of document - ${value.totalCharacters} characters)`
+      : value.totalCharacters === 0
+        ? ''
+        : `(End of document - ${value.totalCharacters} characters)`
 
-  return `<path>${value.path}</path>\n<type>${kind}</type>\n<content>\n${value.text}\n\n${footer}\n</content>`
+  return `<path>${value.path}</path>\n<type>${kind}</type>\n<content>\n${value.text}${footer.length === 0 ? '' : `\n\n${footer}`}\n</content>`
 }
 
 function imageContent(path: string, image: ImageValue) {

@@ -1,6 +1,7 @@
 node_modules/
 lib/
 *.tgz
+eng.traineddata
 
 .env
 .env.*

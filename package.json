@@ -1,7 +1,7 @@
 {
   "name": "dsh-rich-file-reader",
-  "version": "0.2.1",
-  "description": "Read local images, Office files, and PDFs in DeepSeek Harness, with a web composer import button.",
+  "version": "0.3.0",
+  "description": "Read local images, Office files, and PDFs with local OCR in DeepSeek Harness, with a web composer import button.",
   "keywords": [
     "deepseek-harness",
     "dsh",
@@ -78,9 +78,12 @@
     "react": "^18.2.0"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.0.6",
+    "@tesseract.js-data/eng": "1.0.0",
     "fflate": "^0.8.3",
     "office-oxide": "0.1.8",
-    "pdfjs-dist": "6.2.108"
+    "pdfjs-dist": "6.2.108",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.0.1",
