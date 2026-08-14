@@ -60,20 +60,13 @@ export function ImportDocumentButton(props: ImportDocumentButtonProps): React.Re
       if (!response.ok || payload.ok !== true) {
         throw new Error(payload.error ?? `导入失败（HTTP ${response.status}）`)
       }
-      if (payload.fileName === undefined || payload.kind === undefined || payload.text === undefined
+      if (payload.fileName === undefined || payload.text === undefined
         || payload.totalCharacters === undefined || payload.truncated === undefined) {
         throw new Error('导入服务返回了不完整的结果')
       }
 
-      const imported = formatImportedDocument({
-        fileName: payload.fileName,
-        kind: payload.kind,
-        text: payload.text,
-        totalCharacters: payload.totalCharacters,
-        truncated: payload.truncated,
-      })
       const prior = draftRef.current.trimEnd()
-      props.inputActions.setDraft(prior.length === 0 ? imported : `${prior}\n\n${imported}`)
+      props.inputActions.setDraft(prior.length === 0 ? payload.text : `${prior}\n\n${payload.text}`)
       if (alive.current) {
         const summary = payload.truncated
           ? `已导入：${payload.fileName}（已截取前 ${payload.text.length} 字）`
@@ -161,26 +154,4 @@ async function readImportResponse(response: Response): Promise<ImportResponse> {
   } catch {
     return { ok: false, error: `导入服务返回了无效响应（HTTP ${response.status}）` }
   }
-}
-
-function formatImportedDocument(document: Required<Pick<ImportResponse,
-  'fileName' | 'kind' | 'text' | 'totalCharacters' | 'truncated'>>): string {
-  const type = document.kind === 'word'
-    ? 'Word'
-    : document.kind === 'spreadsheet'
-      ? 'Excel'
-      : document.kind === 'presentation'
-        ? 'PowerPoint'
-        : 'PDF'
-  return `<imported_document file="${escapeAttribute(document.fileName)}" type="${type}" user_provided="true">\n${document.text}\n</imported_document>`
-}
-
-function escapeAttribute(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[character] ?? character)
 }

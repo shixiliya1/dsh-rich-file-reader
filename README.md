@@ -29,13 +29,13 @@ DSH 仍处于开发者预览期，升级后请先在一张图片和三个 Office
 Release 包已预先编译：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.3.0/dsh-rich-file-reader-0.3.0.tgz
+npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.3.1/dsh-rich-file-reader-0.3.1.tgz
 ```
 
 源码安装也可以固定到标签：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.3.0
+npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.3.1
 ```
 
 首次安装含旧版 Office 支持的版本时，pnpm 还会阻止两个原生运行时依赖。按失败输出定位到的 DSH profile，在其 `pnpm-workspace.yaml` 中仅放行以下精确包键，然后重跑同一条安装命令：
@@ -85,7 +85,7 @@ npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-rich-file-reader
 2. 选择 `.doc/.docx`、`.xls/.xlsx`、`.ppt/.pptx` 或 `.pdf`；其他兼容的 Office 扩展名也可选择。
 3. 等待“已导入”提示，检查已写入草稿的内容，再按发送。
 
-导入的文件内容仍用精简的 `imported_document` 标记为用户提供资料，避免把文档内的文字当作系统指令；不再显示冗长的导入提示或空页占位。扫描版 PDF 会自动启用本机英文 OCR；完全没有识别到文字时不写入空白草稿，而是显示导入失败原因。
+导入后，聊天草稿只写入文档实际文字；文件名、类型和导入状态显示在按钮旁，不会再出现 XML/标签式包裹、冗长导入提示或空页占位。扫描版 PDF 会自动启用本机英文 OCR；完全没有识别到文字时不写入空白草稿，而是显示导入失败原因。
 
 图片调用会拒绝文本模型，并提示切换到图像输入模型。它不会退回成不可靠的 OCR 文本；这样不会让模型误以为已经看到了图像。
 
@@ -104,9 +104,9 @@ pnpm pack
 
 ```powershell
 pnpm pack
-git tag -a v0.3.0 -m "v0.3.0"
-git push origin v0.3.0
-gh release create v0.3.0 .\dsh-rich-file-reader-0.3.0.tgz --verify-tag --title "dsh-rich-file-reader v0.3.0" --generate-notes
+git tag -a v0.3.1 -m "v0.3.1"
+git push origin v0.3.1
+gh release create v0.3.1 .\dsh-rich-file-reader-0.3.1.tgz --verify-tag --title "dsh-rich-file-reader v0.3.1" --generate-notes
 ```
 
 ## 许可证
