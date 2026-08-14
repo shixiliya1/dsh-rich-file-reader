@@ -1,0 +1,4 @@
+# Register the tool globally, so it is available to the normal web and
+# headless profiles immediately after installation.
+- id: rich-file-reader
+  name: dsh-rich-file-reader
