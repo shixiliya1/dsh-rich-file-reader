@@ -28,13 +28,13 @@ DSH 仍处于开发者预览期，升级后请先在一张图片和三个 Office
 Release 包已预先编译：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.2.0/dsh-rich-file-reader-0.2.0.tgz
+npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.2.1/dsh-rich-file-reader-0.2.1.tgz
 ```
 
 源码安装也可以固定到标签：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.2.0
+npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.2.1
 ```
 
 首次安装含旧版 Office 支持的版本时，pnpm 还会阻止两个原生运行时依赖。按失败输出定位到的 DSH profile，在其 `pnpm-workspace.yaml` 中仅放行以下精确包键，然后重跑同一条安装命令：
@@ -96,9 +96,9 @@ pnpm pack
 
 ```powershell
 pnpm pack
-git tag -a v0.2.0 -m "v0.2.0"
-git push origin v0.2.0
-gh release create v0.2.0 .\dsh-rich-file-reader-0.2.0.tgz --verify-tag --title "dsh-rich-file-reader v0.2.0" --generate-notes
+git tag -a v0.2.1 -m "v0.2.1"
+git push origin v0.2.1
+gh release create v0.2.1 .\dsh-rich-file-reader-0.2.1.tgz --verify-tag --title "dsh-rich-file-reader v0.2.1" --generate-notes
 ```
 
 ## 许可证

@@ -1,4 +1,6 @@
-# Register the tool globally, so it is available to the normal web and
-# headless profiles immediately after installation.
-- id: rich-file-reader
-  name: dsh-rich-file-reader
+# Register the plugin as a new composition row. `id:` alone patches an
+# existing row, which a third-party package does not have; `insert` makes the
+# tool and optional web importer load in web and headless profiles.
+- insert:
+    - id: rich-file-reader
+      name: dsh-rich-file-reader
