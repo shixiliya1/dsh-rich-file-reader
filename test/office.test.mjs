@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { strToU8, zipSync } from 'fflate'
+import { extractImportedDocument } from '../lib/importer.js'
 import { officeKindForPath, readOfficeText } from '../lib/office.js'
 import { readPdfText } from '../lib/pdf.js'
 
@@ -78,4 +79,18 @@ test('recognizes supported Office filename extensions', () => {
 test('extracts text from a PDF page', async () => {
   const result = await readPdfText(textPdf('PDF source text'))
   assert.equal(result, '## Page 1\nPDF source text')
+})
+
+test('imports a selected document without storing it and preserves its metadata', async () => {
+  const document = await extractImportedDocument('quarterly-report.pdf', textPdf('Import source text'))
+  assert.equal(document.fileName, 'quarterly-report.pdf')
+  assert.equal(document.kind, 'pdf')
+  assert.equal(document.text, '## Page 1\nImport source text')
+  assert.equal(document.truncated, false)
+  assert.equal(document.totalCharacters, document.text.length)
+
+  await assert.rejects(
+    extractImportedDocument('not-a-document.txt', strToU8('ignored')),
+    /only DOC\/DOCX, XLS\/XLSX, PPT\/PPTX, and PDF documents can be imported/,
+  )
 })

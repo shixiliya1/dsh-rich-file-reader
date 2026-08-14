@@ -3,8 +3,10 @@ import { AttachmentError, AttachmentId } from '@deepseek-ai/dsh-attachment'
 import type { FsInfo, FsTarget } from '@deepseek-ai/dsh-fs'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { defineTool, type ToolRunContext } from '@deepseek-ai/dsh-tools'
+import type {} from '@deepseek-ai/dsh-host-webserver'
 import { extensionOf, officeKindForPath, readOfficeText, type OfficeKind } from './office.js'
 import { readPdfText } from './pdf.js'
+import { makeDocumentImportRoute } from './routes.js'
 
 export const name = 'rich-file-reader'
 export const inject = ['tools', 'fs']
@@ -137,6 +139,15 @@ export function apply(ctx: Context): void {
       }
     },
   }))
+
+  // The read tool remains available to headless profiles. Only the web
+  // profile has webServer, where this optional child scope owns the importer.
+  ctx.inject(['webServer'], (scope) => {
+    scope.effect(
+      () => scope.webServer.register(makeDocumentImportRoute()),
+      'dsh-rich-file-reader: document import route',
+    )
+  })
 }
 
 async function readImage(

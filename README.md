@@ -1,6 +1,6 @@
 # DSH Rich File Reader
 
-为 DeepSeek Harness（DSH）提供统一的 `read_rich_file` 工具：它在本地读取一张图片、Microsoft Office 文件或 PDF，并把可用内容交给模型。
+为 DeepSeek Harness（DSH）提供统一的 `read_rich_file` 工具，并在 Web 对话框中加入“导入文档”按键。
 
 ## 能做什么
 
@@ -9,6 +9,8 @@
 - Excel：`.xls`、`.xlsx`、`.xlsm`、`.xltx`、`.xltm`。
 - PowerPoint：`.ppt`、`.pptx`、`.pptm`、`.potx`、`.potm`、`.ppsx`、`.ppsm`。
 - PDF：`.pdf`。按页提取 PDF 的文本层，并在输出中标出页码。
+
+在 DSH Web 的输入框工具栏中，插件还会显示 **导入文档**。点击后用浏览器原生文件选择器选取一个 Office/PDF 文件；插件只在本机内存中提取最多 24,000 个字符，并把带文件名和类型标记的内容追加到当前草稿。确认草稿后再发送即可让模型分析它。导入不会保存文件副本，也不依赖 `host.pickDirectory`，因此不会触发 Edge 中该接口的 403 问题。
 
 现代 Office 文件在本地解包、提取文字、单元格和公式；旧版二进制 Office 文件由本地的 `office-oxide` 预编译解析库读取。PDF 由本地 PDF.js 读取。整个过程不会上传到第三方服务，也不需要 Python、Microsoft Office 或 API Key。图片沿用 DSH 的附件存储与模型路由，因此同样不会由本插件上传到额外服务。
 
@@ -26,13 +28,13 @@ DSH 仍处于开发者预览期，升级后请先在一张图片和三个 Office
 Release 包已预先编译：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.1.1/dsh-rich-file-reader-0.1.1.tgz
+npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.2.0/dsh-rich-file-reader-0.2.0.tgz
 ```
 
 源码安装也可以固定到标签：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.1.1
+npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.2.0
 ```
 
 首次安装含旧版 Office 支持的版本时，pnpm 还会阻止两个原生运行时依赖。按失败输出定位到的 DSH profile，在其 `pnpm-workspace.yaml` 中仅放行以下精确包键，然后重跑同一条安装命令：
@@ -69,6 +71,14 @@ npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-rich-file-reader
 
 长文档可使用 `offset` 和 `limit` 分页。单次输入文件最大 20 MiB；插件只解压与文字提取有关的 XML，并把解压后的 XML 总量限制为 32 MiB。PDF 的文本输出按页分段。
 
+### Web 对话框导入
+
+1. 重启后打开 `http://127.0.0.1:3080`，输入框左侧会出现 **导入文档**。
+2. 选择 `.doc/.docx`、`.xls/.xlsx`、`.ppt/.pptx` 或 `.pdf`；其他兼容的 Office 扩展名也可选择。
+3. 等待“已导入”提示，检查已写入草稿的内容，再按发送。
+
+导入的文件内容属于用户提供的待分析资料；插件会在草稿中明确标记这一点，但敏感文档仍请只在你信任的本机 DSH 实例中使用。扫描版 PDF 不带 OCR，可能导入为空文本。
+
 图片调用会拒绝文本模型，并提示切换到图像输入模型。它不会退回成不可靠的 OCR 文本；这样不会让模型误以为已经看到了图像。
 
 ## 开发与验证
@@ -80,15 +90,15 @@ pnpm test
 pnpm pack
 ```
 
-`test/office.test.mjs` 会生成内存中的 DOCX、XLSX、PPTX 和文本 PDF 最小样例，验证 Word 段落/表格、Excel 共享字符串与公式、PowerPoint 页码排序和 PDF 按页文本提取。实际 DSH 图像附件链路需要在已配置的 DSH Web 或 headless profile 中端到端验证。
+`test/office.test.mjs` 会生成内存中的 DOCX、XLSX、PPTX 和文本 PDF 最小样例，验证 Word 段落/表格、Excel 共享字符串与公式、PowerPoint 页码排序、PDF 按页文本提取和 Web 导入器的无落盘提取。实际 DSH 图像附件链路和浏览器按键需要在已配置的 DSH Web profile 中端到端验证。
 
 ## 发布
 
 ```powershell
 pnpm pack
-git tag -a v0.1.1 -m "v0.1.1"
-git push origin v0.1.1
-gh release create v0.1.1 .\dsh-rich-file-reader-0.1.1.tgz --verify-tag --title "dsh-rich-file-reader v0.1.1" --generate-notes
+git tag -a v0.2.0 -m "v0.2.0"
+git push origin v0.2.0
+gh release create v0.2.0 .\dsh-rich-file-reader-0.2.0.tgz --verify-tag --title "dsh-rich-file-reader v0.2.0" --generate-notes
 ```
 
 ## 许可证
