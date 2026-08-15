@@ -1,5 +1,7 @@
 # DSH Rich File Reader
 
+[中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
+
 为 DeepSeek Harness（DSH）提供统一的 `read_rich_file`、`ocr_pdf` 工具，并在 Web 对话框中加入“导入文档”按键。
 
 ## 能做什么
