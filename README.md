@@ -21,23 +21,23 @@
 
 ## 兼容性
 
-- DSH `0.1.0-rc.6`
+- DSH `dsh-v0.1.3-alpha.1`（官方源码 tag 构建）
 - Node.js `^22.19.0 || >=24.0.0`
 
 DSH 仍处于开发者预览期，升级后请先在一张图片和三个 Office 样例上复测。
 
 ## 安装
 
-Release 包已预先编译：
+`dsh-v0.1.3-alpha.1` 尚未发布到 npm。请先在官方源码 tag 目录完成 `pnpm install`，再使用以下命令。Release 包已预先编译：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.3.1/dsh-rich-file-reader-0.3.1.tgz
+pnpm dsh plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.4.0/dsh-rich-file-reader-0.4.0.tgz
 ```
 
 源码安装也可以固定到标签：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.3.1
+pnpm dsh plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.4.0
 ```
 
 首次安装含旧版 Office 支持的版本时，pnpm 还会阻止两个原生运行时依赖。按失败输出定位到的 DSH profile，在其 `pnpm-workspace.yaml` 中仅放行以下精确包键，然后重跑同一条安装命令：
@@ -54,7 +54,7 @@ allowBuilds:
 把 `web` 改为 `headless` 可安装到一次性智能体 profile。升级时重新执行 `plugin add` 并换成新版 Release URL；卸载：
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-rich-file-reader
+pnpm dsh plugin --profile web remove dsh-rich-file-reader
 ```
 
 安装后重启 DSH。插件的 `cordis.patch.yml` 会自动注册工具，不需要复制预设。
@@ -106,9 +106,9 @@ pnpm pack
 
 ```powershell
 pnpm pack
-git tag -a v0.3.1 -m "v0.3.1"
-git push origin v0.3.1
-gh release create v0.3.1 .\dsh-rich-file-reader-0.3.1.tgz --verify-tag --title "dsh-rich-file-reader v0.3.1" --generate-notes
+git tag -a v0.4.0 -m "v0.4.0"
+git push origin v0.4.0
+gh release create v0.4.0 .\dsh-rich-file-reader-0.4.0.tgz --verify-tag --title "dsh-rich-file-reader v0.4.0" --generate-notes
 ```
 
 ## 许可证

@@ -16,7 +16,7 @@ export default defineConfig({
   clean: false,
   deps: {
     neverBundle: ['react'],
-    alwaysBundle: (id) => id === 'react' ? undefined : true,
+    alwaysBundle: (id) => (id === 'react' || id.startsWith('@deepseek-ai/')) ? undefined : true,
   },
   outputOptions: {
     entryFileNames: 'client.js',

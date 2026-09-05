@@ -23,26 +23,26 @@ Web import uses offline English OCR data by default. For Chinese or other langua
 
 ## Compatibility
 
-- DSH `0.1.0-rc.6`
+- DSH `dsh-v0.1.3-alpha.1` built from the official source tag
 - Node.js `^22.19.0 || >=24.0.0`
 
 DSH is still a developer preview. After upgrading it, retest an image and representative Office files before relying on the plugin.
 
 ## Installation
 
-The release package is prebuilt:
+`dsh-v0.1.3-alpha.1` is not published to npm. From an official source checkout of that tag after `pnpm install`, the release package is prebuilt:
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.3.1/dsh-rich-file-reader-0.3.1.tgz
+pnpm dsh plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.4.0/dsh-rich-file-reader-0.4.0.tgz
 ```
 
 You can also install a pinned source version:
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.3.1
+pnpm dsh plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.4.0
 ```
 
-On the first source installation that includes legacy Office support, pnpm may block the native runtime dependencies. In the DSH profile identified by the failed command, allow only these exact package keys in `pnpm-workspace.yaml`, then rerun the same command:
+On the first installation, pnpm may block the native runtime dependencies used for legacy Office support. In the DSH profile identified by the failed command, allow only these exact package keys in `pnpm-workspace.yaml`, then rerun the same command:
 
 ```yaml
 allowBuilds:
@@ -56,7 +56,7 @@ On common Windows, macOS, and Linux targets, these runtimes use prebuilt librari
 Replace `web` with `headless` for a one-shot agent profile. To upgrade, run `plugin add` again with a newer release URL. To uninstall:
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-rich-file-reader
+pnpm dsh plugin --profile web remove dsh-rich-file-reader
 ```
 
 Restart DSH after installation. The included `cordis.patch.yml` registers the tools automatically; no preset copy is needed.
@@ -108,9 +108,9 @@ pnpm pack
 
 ```powershell
 pnpm pack
-git tag -a v0.3.1 -m "v0.3.1"
-git push origin v0.3.1
-gh release create v0.3.1 .\dsh-rich-file-reader-0.3.1.tgz --verify-tag --title "dsh-rich-file-reader v0.3.1" --generate-notes
+git tag -a v0.4.0 -m "v0.4.0"
+git push origin v0.4.0
+gh release create v0.4.0 .\dsh-rich-file-reader-0.4.0.tgz --verify-tag --title "dsh-rich-file-reader v0.4.0" --generate-notes
 ```
 
 ## License

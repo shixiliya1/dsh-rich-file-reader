@@ -23,26 +23,26 @@ Web インポートでは既定でオフラインの英語 OCR データを使�
 
 ## 互換性
 
-- DSH `0.1.0-rc.6`
+- 公式 source tag からビルドした DSH `dsh-v0.1.3-alpha.1`
 - Node.js `^22.19.0 || >=24.0.0`
 
 DSH は開発者プレビュー段階です。更新後は、画像と代表的な Office ファイルで再テストしてください。
 
 ## インストール
 
-Release パッケージは事前ビルド済みです。
+`dsh-v0.1.3-alpha.1` は npm に公開されていません。公式 source tag の checkout で `pnpm install` を完了してから実行してください。Release パッケージは事前ビルド済みです。
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.3.1/dsh-rich-file-reader-0.3.1.tgz
+pnpm dsh plugin --profile web add https://github.com/shixiliya1/dsh-rich-file-reader/releases/download/v0.4.0/dsh-rich-file-reader-0.4.0.tgz
 ```
 
 タグに固定したソース版もインストールできます。
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.3.1
+pnpm dsh plugin --profile web add github:shixiliya1/dsh-rich-file-reader#v0.4.0
 ```
 
-旧式 Office 対応を含むソース版を初めてインストールする際、pnpm がネイティブ実行時依存関係をブロックすることがあります。失敗したコマンドが示す DSH profile の `pnpm-workspace.yaml` で、次の正確なパッケージキーだけを許可してから同じコマンドを再実行してください。
+初回インストール時、旧式 Office 対応で使うネイティブ実行時依存関係を pnpm がブロックすることがあります。失敗したコマンドが示す DSH profile の `pnpm-workspace.yaml` で、次の正確なパッケージキーだけを許可してから同じコマンドを再実行してください。
 
 ```yaml
 allowBuilds:
@@ -56,7 +56,7 @@ allowBuilds:
 一回限りの agent profile に入れる場合は `web` を `headless` に置き換えます。更新時は新しい Release URL で `plugin add` を再実行します。アンインストール:
 
 ```powershell
-npx @deepseek-ai/dsh@0.1.0-rc.6 plugin --profile web remove dsh-rich-file-reader
+pnpm dsh plugin --profile web remove dsh-rich-file-reader
 ```
 
 インストール後に DSH を再起動してください。付属の `cordis.patch.yml` がツールを自動登録するため、プリセットをコピーする必要はありません。
@@ -108,9 +108,9 @@ pnpm pack
 
 ```powershell
 pnpm pack
-git tag -a v0.3.1 -m "v0.3.1"
-git push origin v0.3.1
-gh release create v0.3.1 .\dsh-rich-file-reader-0.3.1.tgz --verify-tag --title "dsh-rich-file-reader v0.3.1" --generate-notes
+git tag -a v0.4.0 -m "v0.4.0"
+git push origin v0.4.0
+gh release create v0.4.0 .\dsh-rich-file-reader-0.4.0.tgz --verify-tag --title "dsh-rich-file-reader v0.4.0" --generate-notes
 ```
 
 ## ライセンス
