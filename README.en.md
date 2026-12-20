@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 DSH Rich File Reader provides unified `read_rich_file` and `ocr_pdf` tools for DeepSeek Harness (DSH), plus an **Import document** button in the DSH Web composer.
 
 ## What it can read
@@ -115,4 +117,4 @@ gh release create v0.4.0 .\dsh-rich-file-reader-0.4.0.tgz --verify-tag --title "
 
 ## License
 
-[MIT](./LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)

@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 为 DeepSeek Harness（DSH）提供统一的 `read_rich_file`、`ocr_pdf` 工具，并在 Web 对话框中加入“导入文档”按键。
 
 ## 能做什么
@@ -113,4 +115,4 @@ gh release create v0.4.0 .\dsh-rich-file-reader-0.4.0.tgz --verify-tag --title "
 
 ## 许可证
 
-[MIT](./LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)

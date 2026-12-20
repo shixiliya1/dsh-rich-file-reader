@@ -2,6 +2,8 @@
 
 [中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+
 DSH Rich File Reader は、DeepSeek Harness（DSH）向けに統合された `read_rich_file` と `ocr_pdf` ツールを提供し、DSH Web の入力欄に **ドキュメントをインポート** ボタンを追加します。
 
 ## 読み取れる形式
@@ -115,4 +117,4 @@ gh release create v0.4.0 .\dsh-rich-file-reader-0.4.0.tgz --verify-tag --title "
 
 ## ライセンス
 
-[MIT](./LICENSE)
+[MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)
